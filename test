@@ -1,0 +1,132 @@
+package LibraryPackage;
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class Library {
+
+    String title;
+    String author;
+    boolean isIssued;
+
+    // Constructor
+    Library(String title, String author) {
+        this.title = title;
+        this.author = author;
+        this.isIssued = false;
+    }
+
+    static ArrayList<Library> books = new ArrayList<>();
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        int choice;
+
+        System.out.println("<<<---- Welcome To The Library Management System ---->>>");
+
+        do {
+            System.out.println("\n1. Add Book");
+            System.out.println("2. Issue Book");
+            System.out.println("3. Return Book");
+            System.out.println("4. View All Books");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine(); // consume newline
+
+            switch (choice) {
+                case 1:
+                    addBook();
+                    break;
+                case 2:
+                    issueBook();
+                    break;
+                case 3:
+                    returnBook();
+                    break;
+                case 4:
+                    viewAllBooks();
+                    break;
+                case 5:
+                    System.out.println("Exit! Thank You For Visiting!");
+                    break;
+                default:
+                    System.out.println("Invalid Choice! Please select correctly.");
+            }
+
+        } while (choice != 5);
+    }
+
+    static void addBook() {
+        System.out.print("Enter the Title Of Book: ");
+        String title = sc.nextLine();
+
+        System.out.print("Enter Author Name: ");
+        String author = sc.nextLine();
+
+        books.add(new Library(title, author));
+        System.out.println("✅ Book Added Successfully!");
+    }
+
+    static void issueBook() {
+        if (books.isEmpty()) {
+            System.out.println("No Books Available to Issue!");
+            return;
+        }
+
+        System.out.print("Enter the Title of the Book to issue: ");
+        String title = sc.nextLine();
+
+        for (Library book : books) {
+            if (book.title.equalsIgnoreCase(title)) {
+                if (!book.isIssued) {
+                    book.isIssued = true;
+                    System.out.println(" Book Issued Successfully!");
+                    return;
+                } else {
+                    System.out.println(" Book is already issued!");
+                    return;
+                }
+            }
+        }
+        System.out.println(" Book not found!");
+    }
+
+    static void returnBook() {
+        if (books.isEmpty()) {
+            System.out.println("No Books Available in Library!");
+            return;
+        }
+
+        System.out.print("Enter the Title Of the Book To Return: ");
+        String title = sc.nextLine();
+
+        for (Library book : books) {
+            if (book.title.equalsIgnoreCase(title)) {
+                if (book.isIssued) {
+                    book.isIssued = false;
+                    System.out.println(" Book Returned Successfully!");
+                    return;
+                } else {
+                    System.out.println(" That book was not issued!");
+                    return;
+                }
+            }
+        }
+        System.out.println(" Book Not Found!");
+    }
+
+    static void viewAllBooks() {
+        if (books.isEmpty()) {
+            System.out.println("No Books In Library!");
+            return;
+        }
+
+        System.out.println("\n--- Library Books ---");
+        for (Library book : books) {
+            String status = book.isIssued ? "Issued" : "Available";
+            System.out.println("Title: " + book.title + " | Author: " + book.author + " | Status: " + status);
+        }
+    }
+}
+
